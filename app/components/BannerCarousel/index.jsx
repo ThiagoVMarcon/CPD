@@ -26,7 +26,7 @@ export default function BannerCarousel() {
       wrapper: "absolute bottom-5 left-1/2 flex -translate-x-1/2 space-x-3",
     },
     item: {
-      base: "absolute left-1/2 top-[30%] block w-full -translate-x-1/2 -translate-y-1/2",
+      base: "absolute left-1/2 top-[50%] lg:top-[30%] block w-full -translate-x-1/2 -translate-y-1/2",
       wrapper: {
         off: "w-full flex-shrink-0 transform cursor-default snap-center",
         on: "w-full flex-shrink-0 transform cursor-grab snap-center",
@@ -44,7 +44,7 @@ export default function BannerCarousel() {
 
   return (
     <div className="px-4 lg:px-20 2xl:px-60 h-56 sm:h-64 xl:h-80 2xl:h-[550px]">
-      <Carousel slideInterval={3000} theme={customTheme}>
+      <Carousel slideInterval={300000} theme={customTheme}>
         <Image
           src={img1.src}
           width={1000}

@@ -1,6 +1,7 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import { register } from "swiper/element/bundle";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,7 +13,9 @@ export const metadata = {
   description: "house party live",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  register();
+
   return (
     <html lang="en">
       <body className={poppins.className}>
