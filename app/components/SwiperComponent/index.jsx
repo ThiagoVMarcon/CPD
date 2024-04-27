@@ -41,6 +41,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img1.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
         <SwiperSlide>
@@ -49,6 +50,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img2.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
         <SwiperSlide>
@@ -57,6 +59,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img3.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
         <SwiperSlide>
@@ -65,6 +68,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img1.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
         <SwiperSlide>
@@ -73,6 +77,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img2.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
         <SwiperSlide>
@@ -81,6 +86,7 @@ export default function SwiperComponent() {
             height={300}
             alt="Imagem de produto"
             src={img3.src}
+            className="rounded-xl"
           />
         </SwiperSlide>
       </Swiper>
