@@ -2,6 +2,8 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import { register } from "swiper/element/bundle";
+import Link from "next/link";
+import HeaderLayout from "./components/HeaderLayout";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -19,6 +21,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={poppins.className}>
+        {/* <HeaderLayout /> */}
         <Navbar />
         {children}
       </body>

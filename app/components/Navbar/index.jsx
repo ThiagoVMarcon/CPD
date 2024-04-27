@@ -42,19 +42,19 @@ export default function Navbar() {
           <div className="flex flex-row gap-10">
             <Link
               href="/quem-somos"
-              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold"
+              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold hover:scale-105"
             >
               Quem somos
             </Link>
             <Link
               href="/produtos"
-              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold"
+              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold hover:scale-105"
             >
               Produtos
             </Link>
             <Link
               href="/contato"
-              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold"
+              className="text-[19px] text-customColorDarkGray hover:text-customColorRed transition duration-300 font-semibold hover:scale-105"
             >
               Contato
             </Link>
