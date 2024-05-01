@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import { register } from "swiper/element/bundle";
 import Link from "next/link";
 import HeaderLayout from "./components/HeaderLayout";
+import Footer from "./components/Footer";
+import FloatingWhatsappButton from "./components/FloatingWhatsappButton";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -24,6 +26,10 @@ export default async function RootLayout({ children }) {
         {/* <HeaderLayout /> */}
         <Navbar />
         {children}
+        <div className="pt-10 lg:pt-20">
+          <Footer />
+        </div>
+        <FloatingWhatsappButton />
       </body>
     </html>
   );
