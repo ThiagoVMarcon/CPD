@@ -61,7 +61,7 @@ export default function SidebarMobile() {
           </Link>
           <Link
             aria-label="link-para-página-produtos"
-            href="https://www.pucrs.br/produtos"
+            href="/produtos"
             onClick={toggleSidebar}
           >
             <p className="text-black font-semibold text-[18px]">Produtos</p>

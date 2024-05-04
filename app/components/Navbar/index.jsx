@@ -26,14 +26,14 @@ export default function Navbar() {
       {isMobile ? (
         <div className="w-full">
           <Link aria-label="botao-voltar-para-a-pagina-inicial" href="/">
-            <div className="w-fit h-full px-4 py-4 absolute top-0 z-20">
+            <div className="w-fit h-full px-4 py-4 absolute top-0 z-40">
               <Image width={50} height={50} src={logo} alt="Logotipo Inusi" />
             </div>
           </Link>
           <SidebarMobile />
         </div>
       ) : (
-        <div className="w-full flex flex-row justify-between items-center px-4 lg:px-20 2xl:px-60 py-6 absolute top-0 z-20">
+        <div className="w-full flex flex-row justify-between items-center px-4 lg:px-20 2xl:px-60 py-6 absolute top-0 z-40">
           <div>
             <Link href="/">
               <Image src={logo} alt="Logotipo Inusi" width={80} height={40} />
