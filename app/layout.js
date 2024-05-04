@@ -23,10 +23,9 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={poppins.className}>
-        {/* <HeaderLayout /> */}
         <Navbar />
         {children}
-        <div className="pt-10 lg:pt-20">
+        <div>
           <Footer />
         </div>
         <FloatingWhatsappButton />

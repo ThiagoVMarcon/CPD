@@ -14,11 +14,11 @@ export default function Home() {
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
         <HighlightedProducts />
       </div>
-      <div className="py-10 lg:py-20">
-        <BestSellerProducts />
-      </div>
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
         <InfoBusiness />
+      </div>
+      <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
+        <BestSellerProducts />
       </div>
     </main>
   );

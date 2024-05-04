@@ -8,6 +8,9 @@ import img2 from "../../../public/carousel/2.png";
 import img3 from "../../../public/carousel/3.jpg";
 import img4 from "../../../public/carousel/4.jpg";
 
+import bg from "../../../public/assets/bgfull.png";
+// import bg from "../../../public/assets/bgfull2.jpg";
+
 export default function BannerCarousel() {
   const customTheme = {
     root: {
@@ -43,37 +46,13 @@ export default function BannerCarousel() {
   };
 
   return (
-    <div className="px-4 lg:px-20 2xl:px-60 h-56 sm:h-64 xl:h-80 2xl:h-[550px]">
-      <Carousel slideInterval={300000} theme={customTheme}>
-        <Image
-          src={img1.src}
-          width={1000}
-          height={500}
-          quality={100}
-          alt="..."
-        />
-        <Image
-          width={1000}
-          height={500}
-          quality={100}
-          src={img2.src}
-          alt="..."
-        />
-        <Image
-          width={1000}
-          height={500}
-          quality={100}
-          src={img3.src}
-          alt="..."
-        />
-        <Image
-          width={1000}
-          height={500}
-          quality={100}
-          src={img4.src}
-          alt="..."
-        />
-      </Carousel>
+    <div className="w-full h-screen">
+      <Image
+        fill
+        src={bg.src}
+        alt="Imagem Inusi"
+        className="object-cover object-[-240px] lg:object-center"
+      />
     </div>
   );
 }

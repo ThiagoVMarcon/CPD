@@ -8,7 +8,7 @@ import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons";
 
 export default function Footer() {
   return (
-    <div className="bg-customColorDarkGray rounded-t-2xl">
+    <div className="bg-customColorDarkGray">
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 2xl:py-24 flex flex-col lg:flex-row gap-10 justify-center lg:justify-between items-center">
         <div className="w-full lg:w-1/3 flex flex-col gap-8 items-center">
           <Link href="/">

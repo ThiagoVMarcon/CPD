@@ -53,11 +53,11 @@ export default function SidebarMobile() {
 
         <div className="px-4 flex flex-col gap-3">
           <Link
-            aria-label="link-para-página-quem-somos"
-            href="/quem-somos"
+            aria-label="link-para-página-sobre-nos"
+            href="/sobre-nos"
             onClick={toggleSidebar}
           >
-            <p className="text-black font-semibold text-[18px]">Quem somos</p>
+            <p className="text-black font-semibold text-[18px]">Sobre nós</p>
           </Link>
           <Link
             aria-label="link-para-página-produtos"
