@@ -7,6 +7,9 @@ import HeaderLayout from "./components/HeaderLayout";
 import Footer from "./components/Footer";
 import FloatingWhatsappButton from "./components/FloatingWhatsappButton";
 
+import getItems from "@/services/directus-cms/getItems";
+import processItems from "@/services/directus-cms/processItems";
+
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -17,7 +20,18 @@ export const metadata = {
   description: "house party live",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function RootLayout({ children }) {
+  const keys = ["test"];
+  const items = await getItems({
+    fields: ["*", "files.directus_files_id.*"],
+    key: keys,
+  });
+  const logos = await processItems("test", items);
+  console.log(logos);
+  // const [socialItems] = items.filter((c) => c.key === "headersocial");
+
   register();
 
   return (
