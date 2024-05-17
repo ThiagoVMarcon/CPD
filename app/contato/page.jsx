@@ -11,7 +11,7 @@ export default function ContactPage() {
         <CoverPage cover={cover} />
       </div>
       <div className="w-full flex flex-col">
-        <div className="px-4 lg:px-20 2xl:px-60">
+        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-10">
           <h1 className="text-[35px] lg:text-[40px] xl:text-[50px] text-customColorDarkGray font-extrabold">
             Entre em contato conosco!
           </h1>
@@ -20,26 +20,33 @@ export default function ContactPage() {
             assistência pelos seguintes meios:
           </h1>
         </div>
-        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
+        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-10">
           <div className="flex flex-col items-center">
-            {" "}
-            {}
-            <h2 className="text-xl text-customColorDarkGray font-extrabold mb-4">
-              E-mail:
+            <h2 className="bg-customColorRed text-customColorWhite text-[20px] lg:text-[40px] font-semibold px-2 w-fit mb-4">
+              E-mail
             </h2>
             <Link
               href={process.env.NEXT_PUBLIC_INUSI_EMAIL}
-              className="text-blue-500 hover:text-customColorRed hover:text-customColorRed:hover mb-4"
+              className="text-customColorDarkGray hover:text-customColorRed hover:text-customColorRed:hover mb-4"
             >
-              <span className="text-xl font-bold">vendas@inusi.com.br</span>
+              <span className="text-[25px] font-bold">vendas@inusi.com.br</span>
             </Link>
-            <h2 className="text-xl text-customColorDarkGray font-extrabold mb-4">
-              Telefones:
+            <h2 className="bg-customColorRed text-customColorWhite text-[20px] lg:text-[40px] font-semibold px-2 w-fit mb-2">
+              Telefones
             </h2>
-            <div className="mb-4">
-              <span className="text-xl font-bold">(54) 32112999</span>
-              <span className="text-xl font-bold"> - </span>
-              <span className="text-xl font-bold">(54) 999006729</span>
+            <div className="flex mb-4">
+              <Link
+                href={process.env.NEXT_PUBLIC_INUSI_PHONE_1}
+                className="text-customColorDarkGray hover:text-customColorRed hover:text-customColorRed:hover mr-2"
+              >
+                <span className="text-[24px] font-bold">(54) 32112999 -</span>
+              </Link>
+              <Link
+                href={process.env.NEXT_PUBLIC_INUSI_PHONE_2}
+                className="text-customColorDarkGray hover:text-customColorRed hover:text-customColorRed:hover mr-2"
+              >
+                <span className="text-[24px] font-bold">(54) 999006729</span>
+              </Link>
             </div>
           </div>
         </div>
