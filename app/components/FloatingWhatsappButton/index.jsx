@@ -8,7 +8,7 @@ export default function FloatingWhatsappButton() {
   return (
     <div>
       <FloatingWhatsApp
-        phoneNumber={process.env.NEXT_PUBLIC_INUSI_TELEFONE_2}
+        phoneNumber={process.env.NEXT_PUBLIC_INUSI_PHONE_2}
         accountName="Inusi"
         statusMessage="Online"
         chatMessage="Olá! Como podemos te ajudar?"
