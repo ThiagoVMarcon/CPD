@@ -30,7 +30,7 @@ export default async function RootLayout({ children }) {
   });
   const logos = await processItems("test", items);
   console.log(logos);
-  // const [socialItems] = items.filter((c) => c.key === "headersocial");
+  
 
   register();
 
