@@ -2,8 +2,6 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import { register } from "swiper/element/bundle";
-import Link from "next/link";
-import HeaderLayout from "./components/HeaderLayout";
 import Footer from "./components/Footer";
 import FloatingWhatsappButton from "./components/FloatingWhatsappButton";
 
@@ -23,14 +21,6 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }) {
-  const keys = ["test"];
-  const items = await getItems({
-    fields: ["*", "files.directus_files_id.*"],
-    key: keys,
-  });
-  const logos = await processItems("test", items);
-  
-
   register();
 
   return (

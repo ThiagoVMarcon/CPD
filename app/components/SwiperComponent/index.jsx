@@ -12,11 +12,8 @@ import "./styles.css";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import Image from "next/image";
 
-import img1 from "../../../public/highlightedProducts/2.jpg";
-import img2 from "../../../public/highlightedProducts/3.jpg";
-import img3 from "../../../public/highlightedProducts/7.png";
-
-export default function SwiperComponent() {
+export default function SwiperComponent({ highlightedProductsImages }) {
+  console.log(highlightedProductsImages.filter((c) => c.url));
   return (
     <>
       <Swiper
@@ -35,60 +32,18 @@ export default function SwiperComponent() {
         modules={[EffectCoverflow, Pagination]}
         className="mySwiper"
       >
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img1.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img2.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img3.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img1.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img2.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img3.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
+        {highlightedProductsImages.map((image, index) => (
+          <SwiperSlide key={image.id}>
+            <Image
+              width={300}
+              height={300}
+              alt="Imagem de produto"
+              src={image.url}
+              className="rounded-xl"
+              unoptimized
+            />
+          </SwiperSlide>
+        ))}
       </Swiper>
     </>
   );

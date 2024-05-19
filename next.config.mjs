@@ -5,7 +5,12 @@ const nextConfig = {
       {
         hostname: "swiperjs.com",
       },
+      {
+        protocol: 'http',
+        hostname: "vps53028.publiccloud.com.br",
+      }
     ],
+    unoptimized: true,
   },
 };
 
