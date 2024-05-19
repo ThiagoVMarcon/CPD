@@ -3,8 +3,8 @@ import CoverPage from "../components/CoverPage";
 import Image from "next/image";
 
 import cover from "../../public/assets/cover2.jpg";
-import image1 from "../../public/assets/fachada.png"; 
-import image2 from "../../public/assets/inside.png"; 
+import image1 from "../../public/assets/fachada.png";
+import image2 from "../../public/assets/inside.png";
 
 export default function Page() {
   return (
@@ -12,7 +12,7 @@ export default function Page() {
       <CoverPage cover={cover} />
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
         <div className="flex flex-col gap-8">
-          <h1 className="text-customColorDarkGray text-[25px] lg:text-[40px] font-semibold px-2 w-fit">
+          <h1 className="text-customColorDarkGray text-[25px] lg:text-[40px] font-semibold w-fit">
             Sobre nós
           </h1>
           <div className="text-customColorDarkGray flex flex-col gap-8 text-[22px]">
@@ -48,9 +48,17 @@ export default function Page() {
             </h2>
           </div>
         </div>
-        <div className="flex flex-row gap-10 mt-20 justify-center">
-          <Image src={image1} alt="Image 1" className="rounded-lg w-1/2 lg:w-1/4" />
-          <Image src={image2} alt="Image 2" className="rounded-lg w-1/2 lg:w-1/4" />
+        <div className="flex flex-col md:flex-row gap-10 mt-20 items-center justify-center">
+          <Image
+            src={image1}
+            alt="Image 1"
+            className="rounded-lg w-full md:w-1/2 md:h-[400px] lg:h-[550px] 2xl:h-[590px]"
+          />
+          <Image
+            src={image2}
+            alt="Image 2"
+            className="rounded-lg w-full md:w-1/2 md:h-[400px] lg:h-[550px] 2xl:h-[590px]"
+          />
         </div>
       </div>
     </div>

@@ -21,7 +21,7 @@ export default function ContactPage() {
           </h1>
         </div>
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-10 flex justify-center">
-          <div className="flex flex-col items-center bg-gray-100 p-6 rounded-lg shadow-lg w-120 h-120">
+          <div className="flex flex-col items-center bg-gray-100 p-10 rounded-lg shadow-lg">
             <h2 className="text-customColorDarkGray text-[20px] lg:text-[40px] font-semibold px-2 w-fit mb-4">
               E-mail
             </h2>
@@ -31,19 +31,19 @@ export default function ContactPage() {
             >
               <span className="text-[18px] lg:text-[25px] font-semibold">vendas@inusi.com.br</span>
             </Link>
-            <h2 className="text-customColorDarkGray text-[20px] lg:text-[40px] font-semibold px-2 w-fit mb-2">
+            <h2 className="text-customColorDarkGray text-[20px] lg:text-[40px] font-semibold px-2 w-fit mb-4">
               Telefones
             </h2>
-            <div className="flex mb-4">
+            <div className="flex flex-col items-start gap-6 mb-4">
               <Link
                 href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_1}`}
-                className="text-customColorDarkGray hover:text-customColorRed mr-2"
+                className="text-customColorDarkGray hover:text-customColorRed"
               >
                 <span className="text-[18px] lg:text-[25px] font-semibold">(54) 32112999</span>
               </Link>
               <Link
                 href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_2}`}
-                className="text-customColorDarkGray hover:text-customColorRed mr-2"
+                className="text-customColorDarkGray hover:text-customColorRed"
               >
                 <span className="text-[18px] lg:text-[25px] font-semibold">(54) 999006729</span>
               </Link>

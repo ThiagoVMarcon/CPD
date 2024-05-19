@@ -29,7 +29,6 @@ export default async function RootLayout({ children }) {
     key: keys,
   });
   const logos = await processItems("test", items);
-  console.log(logos);
   
 
   register();
