@@ -1,7 +1,7 @@
 import React from "react";
 import ProductsList from "./ProductsList";
 
-export default function InfoBusiness() {
+export default function CustomizableProducts() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
