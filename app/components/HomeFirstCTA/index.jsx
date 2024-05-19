@@ -11,15 +11,12 @@ export default function HomeFirstCTA() {
       <div className="block lg:hidden">
         <Image src={logo.src} width={200} height={40} alt="Logotipo INUSI" />
       </div>
-      {/* <h1 className="text-customColorRed text-[75px] font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-customColorRed to-red-500">
-        I N U S I
-      </h1> */}
-      <div>
-        <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2">
+      <div className="flex flex-col items-center justify-center">
+        <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2 text-center">
           Produtos feitos para usar,
         </h1>
-        <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2">
-            perfeitos para decorar!
+        <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2 text-center">
+          perfeitos para decorar!
         </h1>
       </div>
     </div>
