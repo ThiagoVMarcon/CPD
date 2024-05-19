@@ -1,18 +1,21 @@
 import React from "react";
 import CoverPage from "../components/CoverPage";
+import Image from "next/image";
 
 import cover from "../../public/assets/cover2.jpg";
+import image1 from "../../public/assets/fachada.png"; 
+import image2 from "../../public/assets/inside.png"; 
 
-export default function page() {
+export default function Page() {
   return (
     <div>
       <CoverPage cover={cover} />
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
         <div className="flex flex-col gap-8">
-          <h1 className="bg-customColorRed text-customColorWhite text-[25px] lg:text-[40px] font-semibold px-2 w-fit">
+          <h1 className="text-customColorDarkGray text-[25px] lg:text-[40px] font-semibold px-2 w-fit">
             Sobre nós
           </h1>
-          <div className="flex flex-col gap-8 text-[22px]">
+          <div className="text-customColorDarkGray flex flex-col gap-8 text-[22px]">
             <h2>
               Com know-how de <strong>mais de 25 anos</strong> no segmento de
               injeção, moldes e produtos plásticos, a Eroplas busca
@@ -44,6 +47,10 @@ export default function page() {
               aplicação de logos.
             </h2>
           </div>
+        </div>
+        <div className="flex flex-row gap-10 mt-20 justify-center">
+          <Image src={image1} alt="Image 1" className="rounded-lg w-1/2 lg:w-1/4" />
+          <Image src={image2} alt="Image 2" className="rounded-lg w-1/2 lg:w-1/4" />
         </div>
       </div>
     </div>
