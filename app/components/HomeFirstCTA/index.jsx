@@ -16,19 +16,10 @@ export default function HomeFirstCTA() {
       </h1> */}
       <div>
         <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2">
-          Produtos feitos para{" "}
-          <div>
-            <span className="bg-customColorRed text-customColorWhite px-2">
-              usar
-            </span>
-            ,
-          </div>
+          Produtos feitos para usar,
         </h1>
         <h1 className="text-[25px] lg:text-[50px] font-bold flex flex-row gap-2">
-          <span className="bg-customColorRed text-customColorWhite px-2">
-            perfeitos
-          </span>{" "}
-          para decorar!
+            perfeitos para decorar!
         </h1>
       </div>
     </div>

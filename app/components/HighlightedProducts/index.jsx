@@ -9,7 +9,7 @@ export default function HighlightedProducts() {
           Descubra o melhor
         </h1>
         <h1 className="text-[25px] lg:text-[30px] text-customColorDarkGray font-extrabold">
-          Nossos destaques imperdíveis!
+          Nossos destaques!
         </h1>
       </div>
       <div>
