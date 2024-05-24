@@ -8,19 +8,19 @@ import processItems from "@/services/directus-cms/processItems";
 import Image from "next/image";
 
 export default async function Home() {
-  const keys = ["destaque", "personalizaveis", "favoritos"];
-  const items = await getItems({
-    fields: ["*", "files.directus_files_id.*"],
-    key: keys,
-  });
+  // const keys = ["destaque", "personalizaveis", "favoritos"];
+  // const items = await getItems({
+  //   fields: ["*", "files.directus_files_id.*"],
+  //   key: keys,
+  // });
 
-  const [
-    highlightedProductsImages,
-    customizableProductsImages,
-  ] = await Promise.all([
-    processItems("destaque", items),
-    processItems("personalizaveis", items),
-  ]);
+  // const [
+  //   highlightedProductsImages,
+  //   customizableProductsImages,
+  // ] = await Promise.all([
+  //   processItems("destaque", items),
+  //   processItems("personalizaveis", items),
+  // ]);
   
   
   return (
@@ -29,16 +29,22 @@ export default async function Home() {
       <div className="py-10 lg:py-20">
         <HomeFirstCTA />
       </div>
-      {highlightedProductsImages && (
+      {/* {highlightedProductsImages && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
           <HighlightedProducts highlightedProductsImages={highlightedProductsImages} />
         </div>
-      )}
-      {customizableProductsImages && (
+      )} */}
+      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
+          <HighlightedProducts />
+        </div>
+      {/* {customizableProductsImages && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
           <CustomizableProducts customizableProductsImages={customizableProductsImages} />
         </div>
-      )}
+      )} */}
+      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
+          <CustomizableProducts />
+        </div>
       <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
         <BestSellerProducts />
       </div>

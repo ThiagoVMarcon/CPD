@@ -8,12 +8,13 @@ import "swiper/css/pagination";
 
 import "./styles.css";
 
-// import required modules
 import { Pagination } from "swiper/modules";
 
-import img1 from "../../../public/highlightedProducts/2.jpg";
-import img2 from "../../../public/highlightedProducts/3.jpg";
-import img3 from "../../../public/highlightedProducts/7.png";
+import img1 from "../../../public/favoritos/1.jpg";
+import img2 from "../../../public/favoritos/2.jpg";
+import img3 from "../../../public/favoritos/3.JPG";
+import img4 from "../../../public/favoritos/4.jpg";
+import img5 from "../../../public/favoritos/5.jpg";
 
 export default function SwiperPerView() {
   return (
@@ -48,6 +49,15 @@ export default function SwiperPerView() {
           width={300}
           height={300}
           alt="Imagem de produto"
+          src={img3.src}
+          className="rounded-xl shadow-xl"
+        />
+      </SwiperSlide>
+      <SwiperSlide>
+        <Image
+          width={300}
+          height={300}
+          alt="Imagem de produto"
           src={img1.src}
           className="rounded-xl shadow-xl"
         />
@@ -60,16 +70,13 @@ export default function SwiperPerView() {
           src={img2.src}
           className="rounded-xl shadow-xl"
         />
-        {/* <div className="absolute top-4 left-4">
-          <h1 className="text-customColorRed font-bold">Produto da Inusi</h1>
-        </div> */}
       </SwiperSlide>
       <SwiperSlide>
         <Image
           width={300}
           height={300}
           alt="Imagem de produto"
-          src={img3.src}
+          src={img4.src}
           className="rounded-xl shadow-xl"
         />
       </SwiperSlide>
@@ -78,25 +85,7 @@ export default function SwiperPerView() {
           width={300}
           height={300}
           alt="Imagem de produto"
-          src={img1.src}
-          className="rounded-xl shadow-xl"
-        />
-      </SwiperSlide>
-      <SwiperSlide>
-        <Image
-          width={300}
-          height={300}
-          alt="Imagem de produto"
-          src={img2.src}
-          className="rounded-xl shadow-xl"
-        />
-      </SwiperSlide>
-      <SwiperSlide>
-        <Image
-          width={300}
-          height={300}
-          alt="Imagem de produto"
-          src={img3.src}
+          src={img5.src}
           className="rounded-xl shadow-xl"
         />
       </SwiperSlide>
