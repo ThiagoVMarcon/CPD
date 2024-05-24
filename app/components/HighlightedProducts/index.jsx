@@ -1,7 +1,7 @@
 import React from "react";
 import SwiperComponent from "../SwiperComponent";
 
-export default function HighlightedProducts({ highlightedProductsImages }) {
+export default function HighlightedProducts() {
   return (
     <div className="flex flex-col">
       <div>
@@ -13,9 +13,7 @@ export default function HighlightedProducts({ highlightedProductsImages }) {
         </h1>
       </div>
       <div>
-        {highlightedProductsImages && (
-          <SwiperComponent highlightedProductsImages={highlightedProductsImages} />
-        )}
+        <SwiperComponent />
       </div>
     </div>
   );

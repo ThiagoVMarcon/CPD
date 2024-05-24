@@ -29,7 +29,7 @@ export default function SidebarMobile() {
     <div className="relative h-full z-50">
       <div className="fixed top-7 right-4">
         <FontAwesomeIcon
-          className="text-customColorRed"
+          className="text-customColorWhite"
           icon={faBars}
           size="2x"
           onClick={toggleSidebar}

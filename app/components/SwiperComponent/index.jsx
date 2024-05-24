@@ -12,8 +12,13 @@ import "./styles.css";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import Image from "next/image";
 
-export default function SwiperComponent({ highlightedProductsImages }) {
-  console.log(highlightedProductsImages.filter((c) => c.url));
+import img1 from "../../../public/destaques/1.jpg";
+import img2 from "../../../public/destaques/2.png";
+import img3 from "../../../public/destaques/3.jpg";
+import img4 from "../../../public/destaques/4.jpg";
+import img5 from "../../../public/destaques/5.jpg";
+
+export default function SwiperComponent() {
   return (
     <>
       <Swiper
@@ -32,18 +37,51 @@ export default function SwiperComponent({ highlightedProductsImages }) {
         modules={[EffectCoverflow, Pagination]}
         className="mySwiper"
       >
-        {highlightedProductsImages.map((image, index) => (
-          <SwiperSlide key={image.id}>
-            <Image
-              width={300}
-              height={300}
-              alt="Imagem de produto"
-              src={image.url}
-              className="rounded-xl"
-              unoptimized
-            />
-          </SwiperSlide>
-        ))}
+        <SwiperSlide>
+          <Image
+            width={300}
+            height={300}
+            alt="Imagem de produto"
+            src={img1.src}
+            className="rounded-xl"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <Image
+            width={300}
+            height={300}
+            alt="Imagem de produto"
+            src={img2.src}
+            className="rounded-xl"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <Image
+            width={300}
+            height={300}
+            alt="Imagem de produto"
+            src={img3.src}
+            className="rounded-xl"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <Image
+            width={300}
+            height={300}
+            alt="Imagem de produto"
+            src={img4.src}
+            className="rounded-xl"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <Image
+            width={300}
+            height={300}
+            alt="Imagem de produto"
+            src={img5.src}
+            className="rounded-xl"
+          />
+        </SwiperSlide>
       </Swiper>
     </>
   );

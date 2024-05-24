@@ -14,6 +14,7 @@ module.exports = {
       customColorDarkGray: "#333333",
       customColorWhite: "#FFFFFF",
       customColorRed: "#BA1F49",
+      customColorYellow: "#F7F5DD",
     },
     extend: {
       backgroundImage: {
