@@ -2,14 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Carousel } from "flowbite-react";
-import img1 from "../../../public/carousel/1.jpg";
-import img2 from "../../../public/carousel/2.png";
-import img3 from "../../../public/carousel/3.jpg";
-import img4 from "../../../public/carousel/4.jpg";
-
 import bg from "../../../public/assets/bgfull.png";
-// import bg from "../../../public/assets/bgfull2.jpg";
 
 export default function BannerCarousel() {
   const customTheme = {
@@ -51,6 +44,7 @@ export default function BannerCarousel() {
         fill
         src={bg.src}
         alt="Imagem Inusi"
+        quality={50}
         className="object-cover object-[-240px] lg:object-center"
       />
     </div>

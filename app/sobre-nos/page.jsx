@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <div>
       <CoverPage cover={cover} />
-      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
+      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
         <div className="flex flex-col gap-8">
           <h1 className="text-customColorDarkGray text-[25px] lg:text-[40px] font-semibold w-fit">
             Sobre nós

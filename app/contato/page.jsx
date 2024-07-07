@@ -13,7 +13,7 @@ import {
 
 export default function ContactPage() {
   return (
-    <div>
+    <div className="bg-gradient-to-t from-[#F7F5DD]">
       <div>
         <CoverPage cover={cover} />
       </div>

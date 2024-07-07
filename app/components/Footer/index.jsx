@@ -14,10 +14,9 @@ export default function Footer() {
           <Link href="/">
             <Image
               src={logo.src}
-              width={90}
+              width={80}
               height={100}
               alt="Logotipo Inusi"
-              className="rounded-[4px] hover:scale-105 transition duration-300"
             />
           </Link>
         </div>

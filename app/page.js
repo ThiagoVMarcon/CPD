@@ -7,6 +7,11 @@ import CustomizableProducts from "./components/CustomizableProducts";
 import processItems from "@/services/directus-cms/processItems";
 import Image from "next/image";
 
+export const metadata = {
+  title: "Início | Inusi",
+  description: "house party live",
+};
+
 export default async function Home() {
   // const keys = ["destaque", "personalizaveis", "favoritos"];
   // const items = await getItems({
@@ -21,8 +26,7 @@ export default async function Home() {
   //   processItems("destaque", items),
   //   processItems("personalizaveis", items),
   // ]);
-  
-  
+
   return (
     <main className="flex min-h-screen flex-col">
       <BannerCarousel />
@@ -35,16 +39,16 @@ export default async function Home() {
         </div>
       )} */}
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
-          <HighlightedProducts />
-        </div>
+        <HighlightedProducts />
+      </div>
       {/* {customizableProductsImages && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
           <CustomizableProducts customizableProductsImages={customizableProductsImages} />
         </div>
       )} */}
       <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
-          <CustomizableProducts />
-        </div>
+        <CustomizableProducts />
+      </div>
       <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
         <BestSellerProducts />
       </div>
