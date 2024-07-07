@@ -11,6 +11,11 @@ import {
   faPhoneSquare,
 } from "@fortawesome/free-solid-svg-icons";
 
+export const metadata = {
+  title: "Contato | Inusi",
+  description: "house party live",
+};
+
 export default function ContactPage() {
   return (
     <div className="bg-gradient-to-t from-[#F7F5DD]">

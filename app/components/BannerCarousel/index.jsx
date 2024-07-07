@@ -2,44 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
+import Typewriter from "typewriter-effect";
 import bg from "../../../public/assets/bgfull.png";
 
 export default function BannerCarousel() {
-  const customTheme = {
-    root: {
-      base: "relative h-full w-full",
-      leftControl:
-        "absolute left-0 top-0 flex h-full items-center justify-center px-4 focus:outline-none",
-      rightControl:
-        "absolute right-0 top-0 flex h-full items-center justify-center px-4 focus:outline-none",
-    },
-    indicators: {
-      active: {
-        off: "bg-white/50 hover:bg-white dark:bg-gray-800/50 dark:hover:bg-gray-800",
-        on: "bg-customColorRed dark:bg-gray-800",
-      },
-      base: "h-3 w-3 rounded-full",
-      wrapper: "absolute bottom-5 left-1/2 flex -translate-x-1/2 space-x-3",
-    },
-    item: {
-      base: "absolute left-1/2 top-[50%] lg:top-[30%] block w-full -translate-x-1/2 -translate-y-1/2",
-      wrapper: {
-        off: "w-full flex-shrink-0 transform cursor-default snap-center",
-        on: "w-full flex-shrink-0 transform cursor-grab snap-center",
-      },
-    },
-    control: {
-      base: "inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/30 group-hover:bg-white/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-gray-800/30 dark:group-hover:bg-gray-800/60 dark:group-focus:ring-gray-800/70 sm:h-10 sm:w-10",
-      icon: "h-5 w-5 text-white dark:text-gray-800 sm:h-6 sm:w-6",
-    },
-    scrollContainer: {
-      base: "flex h-full snap-mandatory overflow-y-hidden overflow-x-scroll scroll-smooth rounded-xl",
-      snap: "snap-x",
-    },
-  };
-
   return (
-    <div className="w-full h-screen">
+    <div className="w-full h-screen relative">
+      {/* Imagem de fundo */}
       <Image
         fill
         src={bg.src}
@@ -47,6 +16,36 @@ export default function BannerCarousel() {
         quality={50}
         className="object-cover object-[-240px] lg:object-center"
       />
+
+      {/* Sobreposição escura */}
+      {/* <div className="absolute inset-0 bg-black opacity-50 z-0"></div> */}
+
+      {/* Texto de boas-vindas */}
+      {/* <div className="text-2xl md:text-4xl lg:text-5xl 2xl:text-6xl text-white font-bold mb-4 absolute z-10 top-[40%] px-4 lg:px-20 2xl:px-60">
+        Bem-vindo à Inusi!
+      </div> */}
+
+      {/* Texto com efeito de máquina de escrever */}
+      {/* <div className="absolute top-[50%] px-4 lg:px-20 2xl:px-60 text-white text-start z-10">
+        <div className="text-xl md:text-2xl lg:text-3xl 2xl:text-4xl flex justify-center items-center">
+          <span className="font-semibold">Desenvolvemos produtos&nbsp;</span>
+          <Typewriter
+            options={{
+              strings: [
+                "<strong style='color:#BA1F49'>personalizados</strong>",
+                "<strong style='color:#BA1F49'>criativos</strong>",
+                "<strong style='color:#BA1F49'>únicos</strong>",
+                "<strong style='color:#BA1F49'>de alta qualidade</strong>",
+              ],
+              autoStart: true,
+              loop: true,
+              deleteSpeed: 50,
+              delay: 75,
+              pauseFor: 1500,
+            }}
+          />
+        </div>
+      </div> */}
     </div>
   );
 }

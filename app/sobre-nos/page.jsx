@@ -6,6 +6,11 @@ import cover from "../../public/assets/cover2.jpg";
 import image1 from "../../public/assets/fachada.png";
 import image2 from "../../public/assets/inside.png";
 
+export const metadata = {
+  title: "Sobre nós | Inusi",
+  description: "house party live",
+};
+
 export default function Page() {
   return (
     <div>

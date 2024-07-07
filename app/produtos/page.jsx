@@ -1,8 +1,11 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import CoverPage from "../components/CoverPage";
 import cover from "../../public/assets/cover2.jpg";
+
+export const metadata = {
+  title: "Produtos | Inusi",
+  description: "house party live",
+};
 
 export default function ProductsPage() {
   return (
