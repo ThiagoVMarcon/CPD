@@ -3,11 +3,33 @@ import CoverPage from "../components/CoverPage";
 import cover from "../../public/assets/cover2.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCloudArrowDown } from "@fortawesome/free-solid-svg-icons";
+import logo from "../../public/assets/logo2.png";
 
-export const metadata = {
-  title: "Produtos | Inusi",
-  description: "house party live",
-};
+export async function generateMetadata() {
+  return {
+    title: "Produtos | Inusi",
+    description: "house party live",
+    alternates: {
+      canonical: process.env.SITE_URL,
+    },
+    openGraph: {
+      title: "Inusi",
+      description: "house party live",
+      url: process.env.SITE_URL,
+      siteName: "Inusi",
+      images: logo.src,
+      type: "website",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
+  };
+}
 
 export default function ProductsPage() {
   return (

@@ -33,7 +33,7 @@ export default async function RootLayout({ children }) {
   register();
 
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className={poppins.className}>
         <Script
           async
@@ -42,21 +42,21 @@ export default async function RootLayout({ children }) {
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              gtag('set', {
-              'phone_conversion_number': '+5554999006729',
-              'phone_conversion_ids': ['AW-16647284459']
-            });
-            gtag('config', 'AW-16647284459');
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-16647284459');
             `,
           }}
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-16647284459');
+              gtag('set', {
+              'phone_conversion_number': '+5554999006729',
+              'phone_conversion_ids': ['AW-16647284459']
+            });
+            gtag('config', 'AW-16647284459');
             `,
           }}
         />

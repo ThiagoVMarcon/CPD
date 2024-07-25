@@ -6,11 +6,33 @@ import HomeFirstCTA from "./components/HomeFirstCTA";
 import CustomizableProducts from "./components/CustomizableProducts";
 import processItems from "@/services/directus-cms/processItems";
 import Image from "next/image";
+import logo from "../public/assets/logo2.png";
 
-export const metadata = {
-  title: "Início | Inusi",
-  description: "house party live",
-};
+export async function generateMetadata() {
+  return {
+    title: "Início | Inusi",
+    description: "house party live",
+    alternates: {
+      canonical: process.env.SITE_URL,
+    },
+    openGraph: {
+      title: "Inusi",
+      description: "house party live",
+      url: process.env.SITE_URL,
+      siteName: "Inusi",
+      images: logo.src,
+      type: "website",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
+  };
+}
 
 export default async function Home() {
   // const keys = ["destaque", "personalizaveis", "favoritos"];
