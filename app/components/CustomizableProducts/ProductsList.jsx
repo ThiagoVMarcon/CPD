@@ -19,7 +19,7 @@ export default function ProductsList() {
             width={200}
             height={100}
             alt="Imagem produto"
-            className="hover:scale-125 hover:cursor-pointer transition duration-300"
+            className="hover:scale-105 hover:cursor-pointer transition duration-300"
           />
         </div>
       </div>
@@ -34,7 +34,7 @@ export default function ProductsList() {
             width={200}
             height={100}
             alt="Imagem produto"
-            className="hover:scale-125 hover:cursor-pointer transition duration-300"
+            className="hover:scale-105 hover:cursor-pointer transition duration-300"
           />
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function ProductsList() {
             width={200}
             height={100}
             alt="Imagem produto"
-            className="hover:scale-125 hover:cursor-pointer transition duration-300"
+            className="hover:scale-105 hover:cursor-pointer transition duration-300"
           />
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function ProductsList() {
             width={200}
             height={100}
             alt="Imagem produto"
-            className="hover:scale-125 hover:cursor-pointer transition duration-300"
+            className="hover:scale-105 hover:cursor-pointer transition duration-300"
           />
         </div>
       </div>

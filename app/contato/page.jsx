@@ -48,8 +48,8 @@ export default function ContactPage() {
                 className="text-customColorRed text-[30px] xl:text-[45px] w-[50px]"
               />
               <h1 className="font-semibold text-[18px] xl:text-[24px] hover:scale-105 transition duration-300">
-                <Link href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_1}`}>
-                  {process.env.NEXT_PUBLIC_INUSI_PHONE_TEXT_1}
+                <Link href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_2}`}>
+                  {process.env.NEXT_PUBLIC_INUSI_PHONE_TEXT_2}
                 </Link>
               </h1>
             </div>
@@ -59,8 +59,8 @@ export default function ContactPage() {
                 className="text-customColorRed text-[30px] xl:text-[45px] w-[50px]"
               />
               <h1 className="font-semibold text-[18px] xl:text-[24px] hover:scale-105 transition duration-300">
-                <Link href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_2}`}>
-                  {process.env.NEXT_PUBLIC_INUSI_PHONE_TEXT_2}
+                <Link href={`tel:${process.env.NEXT_PUBLIC_INUSI_PHONE_1}`}>
+                  {process.env.NEXT_PUBLIC_INUSI_PHONE_TEXT_1}
                 </Link>
               </h1>
             </div>
