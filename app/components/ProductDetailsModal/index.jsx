@@ -6,8 +6,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlassPlus } from "@fortawesome/free-solid-svg-icons";
 
 function ProductDetailsModal({ show, onClose, product }) {
-  if (!product) return null;
-
   const [mainImage, setMainImage] = useState(product.files[0]);
   const [thumbnails, setThumbnails] = useState(product.files.slice(1));
   const [showLargeImage, setShowLargeImage] = useState(false);
