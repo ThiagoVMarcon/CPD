@@ -1,12 +1,20 @@
 import React from "react";
 import Image from "next/image";
 
-import img1 from "../../../public/productsList/champanheira.jpg";
-import img2 from "../../../public/productsList/tacas.png";
-import img3 from "../../../public/productsList/copo.png";
-import img4 from "../../../public/productsList/acessorio.jpg";
+export default function ProductsList({ customizableProducts }) {
+  const champanheira = customizableProducts.find(
+    (item) => item.categoriaproduto === "champanheira"
+  );
+  const taca = customizableProducts.find(
+    (item) => item.categoriaproduto === "taca"
+  );
+  const copo = customizableProducts.find(
+    (item) => item.categoriaproduto === "copo"
+  );
+  const acessorio = customizableProducts.find(
+    (item) => item.categoriaproduto === "acessorio"
+  );
 
-export default function ProductsList() {
   return (
     <div className="w-full flex flex-col lg:flex-row gap-6 justify-center lg:justify-between items-center py-10">
       <div className="flex flex-col items-center gap-10 lg:h-[250px]">
@@ -15,7 +23,7 @@ export default function ProductsList() {
         </h1>
         <div>
           <Image
-            src={img1.src}
+            src={champanheira.files[0].fileUrl}
             width={200}
             height={100}
             alt="Imagem produto"
@@ -30,7 +38,7 @@ export default function ProductsList() {
         </h1>
         <div>
           <Image
-            src={img2.src}
+            src={taca.files[0].fileUrl}
             width={200}
             height={100}
             alt="Imagem produto"
@@ -45,7 +53,7 @@ export default function ProductsList() {
         </h1>
         <div>
           <Image
-            src={img3.src}
+            src={copo.files[0].fileUrl}
             width={200}
             height={100}
             alt="Imagem produto"
@@ -60,7 +68,7 @@ export default function ProductsList() {
         </h1>
         <div>
           <Image
-            src={img4.src}
+            src={acessorio.files[0].fileUrl}
             width={200}
             height={100}
             alt="Imagem produto"

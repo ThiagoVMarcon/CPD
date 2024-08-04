@@ -1,12 +1,10 @@
-import getItems from "@/services/directus-cms/getItems";
 import BannerCarousel from "./components/BannerCarousel";
 import BestSellerProducts from "./components/BestSellerProducts";
 import HighlightedProducts from "./components/HighlightedProducts";
 import HomeFirstCTA from "./components/HomeFirstCTA";
 import CustomizableProducts from "./components/CustomizableProducts";
-import processItems from "@/services/directus-cms/processItems";
-import Image from "next/image";
 import logo from "../public/assets/logo2.png";
+import getItemsCollection from "@/services/directus-cms/getItemsCollection";
 
 export async function generateMetadata() {
   return {
@@ -35,19 +33,20 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  // const keys = ["destaque", "personalizaveis", "favoritos"];
-  // const items = await getItems({
-  //   fields: ["*", "files.directus_files_id.*"],
-  //   key: keys,
-  // });
+  const collectionDetails = await getItemsCollection({
+    fields: ["*", "files.directus_files_id.*"],
+    collectionName: process.env.DIRECTUS_SITE_COLLECTION,
+  });
 
-  // const [
-  //   highlightedProductsImages,
-  //   customizableProductsImages,
-  // ] = await Promise.all([
-  //   processItems("destaque", items),
-  //   processItems("personalizaveis", items),
-  // ]);
+  const highlightedProducts = collectionDetails.filter(
+    (item) => item.tipoproduto === "destaque"
+  );
+  const customizableProducts = collectionDetails.filter(
+    (item) => item.personalizavel === "Sim"
+  );
+  const bestSellerProducts = collectionDetails.filter(
+    (item) => item.tipoproduto === "favorito"
+  );
 
   return (
     <main className="flex min-h-screen flex-col">
@@ -55,25 +54,21 @@ export default async function Home() {
       <div className="py-10 lg:py-20">
         <HomeFirstCTA />
       </div>
-      {/* {highlightedProductsImages && (
+      {highlightedProducts && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
-          <HighlightedProducts highlightedProductsImages={highlightedProductsImages} />
+          <HighlightedProducts highlightedProducts={highlightedProducts} />
         </div>
-      )} */}
-      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
-        <HighlightedProducts />
-      </div>
-      {/* {customizableProductsImages && (
+      )}
+      {customizableProducts && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
-          <CustomizableProducts customizableProductsImages={customizableProductsImages} />
+          <CustomizableProducts customizableProducts={customizableProducts} />
         </div>
-      )} */}
-      <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
-        <CustomizableProducts />
-      </div>
-      <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
-        <BestSellerProducts />
-      </div>
+      )}
+      {bestSellerProducts && (
+        <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
+          <BestSellerProducts bestSellerProducts={bestSellerProducts} />
+        </div>
+      )}
     </main>
   );
 }

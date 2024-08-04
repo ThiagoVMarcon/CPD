@@ -3,7 +3,7 @@ import SwiperComponent from "../SwiperComponent";
 import Card from "../Card";
 import SwiperPerView from "./SwiperPerView";
 
-export default function BestSellerProducts() {
+export default function BestSellerProducts({ bestSellerProducts }) {
   return (
     <div className="flex flex-col">
       <div className="px-4 lg:px-20 2xl:px-60">
@@ -15,7 +15,7 @@ export default function BestSellerProducts() {
         </h1>
       </div>
       <div className="px-4 md:px-0">
-        <SwiperPerView />
+        <SwiperPerView bestSellerProducts={bestSellerProducts} />
       </div>
     </div>
   );
