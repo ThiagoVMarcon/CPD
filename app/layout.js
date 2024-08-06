@@ -4,9 +4,6 @@ import Navbar from "./components/Navbar";
 import { register } from "swiper/element/bundle";
 import Footer from "./components/Footer";
 import FloatingWhatsappButton from "./components/FloatingWhatsappButton";
-
-import getItems from "@/services/directus-cms/getItems";
-import processItems from "@/services/directus-cms/processItems";
 import Script from "next/script";
 import Catalog from "./components/Catalog";
 
@@ -21,11 +18,6 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
-
-// export const metadata = {
-//   title: "Inusi",
-//   description: "house party live",
-// };
 
 export const dynamic = "force-dynamic";
 

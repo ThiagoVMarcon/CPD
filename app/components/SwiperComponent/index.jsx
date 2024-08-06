@@ -13,7 +13,6 @@ import { EffectCoverflow, Pagination } from "swiper/modules";
 import Image from "next/image";
 
 export default function SwiperComponent({ highlightedProducts }) {
-  console.log(highlightedProducts[0]);
   return (
     <>
       <Swiper
