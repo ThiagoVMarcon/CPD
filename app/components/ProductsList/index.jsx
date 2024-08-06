@@ -84,37 +84,45 @@ export default function ProductsContainer({ collectionDetails }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {currentProducts.map((product) => (
-          <Card
-            key={product.id}
-            className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
-            onClick={() => handleCardClick(product)}
-          >
-            <img
-              src={product.files[0]?.fileUrl}
-              alt={product.files[0]?.fileDescription || product.nome}
-              className="w-full h-48 object-contain"
-            />
-            <h3 className="text-lg font-bold mt-2">{product.nome}</h3>
-          </Card>
-        ))}
-      </div>
+      {filteredProducts.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {currentProducts.map((product) => (
+            <Card
+              key={product.id}
+              className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
+              onClick={() => handleCardClick(product)}
+            >
+              <img
+                src={product.files[0]?.fileUrl}
+                alt={product.files[0]?.fileDescription || product.nome}
+                className="w-full h-48 object-contain"
+              />
+              <h3 className="text-lg font-bold mt-2">{product.nome}</h3>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <p className="text-center text-customColorDarkGray text-[30px] font-bold py-28">
+          Não foi encontrado nenhum produto com o termo pesquisado.
+        </p>
+      )}
 
-      <ReactPaginate
-        breakLabel={"..."}
-        pageCount={pageCount}
-        marginPagesDisplayed={2}
-        pageRangeDisplayed={3}
-        onPageChange={handlePageClick}
-        containerClassName={"pagination"}
-        activeClassName={
-          "active text-white px-2 font-bold bg-customColorRed rounded-full"
-        }
-        previousLabel={<FontAwesomeIcon icon={faAngleLeft} color="#333333" />}
-        nextLabel={<FontAwesomeIcon icon={faAngleRight} color="#333333" />}
-        className="flex justify-center w-full gap-[25px] text-customColorRed font-semibold mt-10"
-      />
+      {filteredProducts.length > 0 && (
+        <ReactPaginate
+          breakLabel={"..."}
+          pageCount={pageCount}
+          marginPagesDisplayed={2}
+          pageRangeDisplayed={3}
+          onPageChange={handlePageClick}
+          containerClassName={"pagination"}
+          activeClassName={
+            "active text-white px-2 font-bold bg-customColorRed rounded-full"
+          }
+          previousLabel={<FontAwesomeIcon icon={faAngleLeft} color="#333333" />}
+          nextLabel={<FontAwesomeIcon icon={faAngleRight} color="#333333" />}
+          className="flex justify-center w-full gap-[25px] text-customColorRed font-semibold mt-10"
+        />
+      )}
 
       {selectedProduct && (
         <ProductDetailsModal
