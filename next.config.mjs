@@ -6,21 +6,20 @@ const nextConfig = {
         hostname: "swiperjs.com",
       },
       {
-        protocol: 'http',
-        hostname: "vps53028.publiccloud.com.br",
-      }
+        protocol: "https",
+        hostname: "cms.inusi.com.br",
+      },
     ],
     unoptimized: true,
   },
-  webpack: (config, options) =>
-    {
-        config.module.rules.push({
-            test: /\.pdf$/i,
-            type: 'asset/source'
-        })
+  webpack: (config, options) => {
+    config.module.rules.push({
+      test: /\.pdf$/i,
+      type: "asset/source",
+    });
 
-        return config
-    },
+    return config;
+  },
 };
 
 export default nextConfig;

@@ -4,6 +4,8 @@ import cover from "../../public/assets/cover2.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCloudArrowDown } from "@fortawesome/free-solid-svg-icons";
 import logo from "../../public/assets/logo2.png";
+import getItemsCollection from "@/services/directus-cms/getItemsCollection";
+import ProductsContainer from "../components/ProductsList";
 
 export async function generateMetadata() {
   return {
@@ -31,18 +33,23 @@ export async function generateMetadata() {
   };
 }
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const collectionDetails = await getItemsCollection({
+    fields: ["*", "files.directus_files_id.*"],
+    collectionName: process.env.DIRECTUS_SITE_COLLECTION,
+  });
+
+  const filteredCollectionDetails = collectionDetails.filter(
+    (item) => item.tipoproduto !== "destaque" && item.tipoproduto !== "favorito"
+  );
+
   return (
     <div>
       <CoverPage cover={cover} />
       <div className="px-4 lg:px-20 2xl:px-60 py-10 bg-gradient-to-t from-[#F7F5DD]">
-        <div className="w-full md:w-1/2 m-auto">
-          <iframe
-            src="https://drive.google.com/file/d/1k0FDWB5gPY3_MvpauuEt2wl0tfYI8Njl/preview"
-            className="w-full h-[calc(100vh-211px)]"
-            allow="autoplay"
-          ></iframe>
-        </div>
+        {collectionDetails && (
+          <ProductsContainer collectionDetails={filteredCollectionDetails} />
+        )}
         <div className="w-full flex items-center justify-center pt-10">
           <a
             href="https://drive.google.com/uc?export=download&id=1k0FDWB5gPY3_MvpauuEt2wl0tfYI8Njl"

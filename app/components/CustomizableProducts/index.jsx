@@ -1,12 +1,12 @@
 import React from "react";
 import ProductsList from "./ProductsList";
 
-export default function CustomizableProducts() {
+export default function CustomizableProducts({ customizableProducts }) {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
         <div className="text-[35px] lg:text-[40px] xl:text-[50px] text-customColorDarkGray font-extrabold flex flex-col flex-wrap gap-2">
-            Produtos Personalizáveis
+          Produtos Personalizáveis
         </div>
         <div>
           <h2 className="text-customColorDarkGray font-semibold text-[18px] lg:text-[25px]">
@@ -17,7 +17,7 @@ export default function CustomizableProducts() {
         </div>
       </div>
       <div>
-        <ProductsList />
+        <ProductsList customizableProducts={customizableProducts} />
       </div>
     </div>
   );

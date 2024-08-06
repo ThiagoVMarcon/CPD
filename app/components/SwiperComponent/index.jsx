@@ -12,13 +12,8 @@ import "./styles.css";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import Image from "next/image";
 
-import img1 from "../../../public/destaques/1.jpg";
-import img2 from "../../../public/destaques/2.png";
-import img3 from "../../../public/destaques/3.jpg";
-import img4 from "../../../public/destaques/4.jpg";
-import img5 from "../../../public/destaques/5.jpg";
-
-export default function SwiperComponent() {
+export default function SwiperComponent({ highlightedProducts }) {
+  console.log(highlightedProducts[0]);
   return (
     <>
       <Swiper
@@ -37,51 +32,19 @@ export default function SwiperComponent() {
         modules={[EffectCoverflow, Pagination]}
         className="mySwiper"
       >
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img1.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img2.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img3.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img4.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            width={300}
-            height={300}
-            alt="Imagem de produto"
-            src={img5.src}
-            className="rounded-xl"
-          />
-        </SwiperSlide>
+        {highlightedProducts &&
+          highlightedProducts.map((product, index) => (
+            <SwiperSlide key={index}>
+              <Image
+                width={300}
+                height={300}
+                alt="Imagem de produto"
+                src={product.files[0].fileUrl}
+                quality={100}
+                className="rounded-xl"
+              />
+            </SwiperSlide>
+          ))}
       </Swiper>
     </>
   );
