@@ -5,6 +5,7 @@ import HomeFirstCTA from "./components/HomeFirstCTA";
 import CustomizableProducts from "./components/CustomizableProducts";
 import logo from "../public/assets/logo2.png";
 import getItemsCollection from "@/services/directus-cms/getItemsCollection";
+import newProducts from "./components/NewProducts";
 
 export async function generateMetadata() {
   return {
@@ -54,19 +55,24 @@ export default async function Home() {
       <div className="py-10 lg:py-20">
         <HomeFirstCTA />
       </div>
-      {highlightedProducts && (
-        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
-          <HighlightedProducts highlightedProducts={highlightedProducts} />
+      {bestSellerProducts && (
+        <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
+          <BestSellerProducts bestSellerProducts={bestSellerProducts} />
         </div>
       )}
+      {/* {newProducts && (
+        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
+          <newProducts newProducts={newProducts} />
+        </div>
+      )} */}
       {customizableProducts && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
           <CustomizableProducts customizableProducts={customizableProducts} />
         </div>
       )}
-      {bestSellerProducts && (
-        <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
-          <BestSellerProducts bestSellerProducts={bestSellerProducts} />
+      {highlightedProducts && (
+        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
+          <HighlightedProducts highlightedProducts={highlightedProducts} />
         </div>
       )}
     </main>

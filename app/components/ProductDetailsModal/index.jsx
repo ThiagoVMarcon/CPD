@@ -143,7 +143,10 @@ function ProductDetailsModal({ show, onClose, product }) {
               <ul>
                 {product.files.map((file, index) => (
                   <li key={index} className="mb-2">
-                    <div className="w-full">{`${file.fileName}: `}</div>{" "}
+                    <span className="font-semibold mr-2">{file.fileName}:</span>
+                    <span>{file.fileTags[0]}</span>
+                    <span className="mx-1">-</span>
+                    <span className="font-semibold">{file.fileTags[1]}</span>
                     {file.fileDescription}
                   </li>
                 ))}
