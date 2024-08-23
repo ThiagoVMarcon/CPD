@@ -1,6 +1,4 @@
 import React from "react";
-import SwiperComponent from "../SwiperComponent";
-import Card from "../Card";
 import SwiperPerView from "./SwiperPerView";
 
 export default function BestSellerProducts({ bestSellerProducts }) {

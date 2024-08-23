@@ -5,7 +5,7 @@ import HomeFirstCTA from "./components/HomeFirstCTA";
 import CustomizableProducts from "./components/CustomizableProducts";
 import logo from "../public/assets/logo2.png";
 import getItemsCollection from "@/services/directus-cms/getItemsCollection";
-import newProducts from "./components/NewProducts";
+import ReleasedProducts from "./components/ReleasedProducts";
 
 export async function generateMetadata() {
   return {
@@ -49,6 +49,10 @@ export default async function Home() {
     (item) => item.tipoproduto === "favorito"
   );
 
+  const releasedProducts = collectionDetails.filter(
+    (item) => item.lancamento === "Sim"
+  );
+
   return (
     <main className="flex min-h-screen flex-col">
       <BannerCarousel />
@@ -56,15 +60,15 @@ export default async function Home() {
         <HomeFirstCTA />
       </div>
       {bestSellerProducts && (
-        <div className="py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD]">
+        <div className="py-10 lg:py-20 bg-gradient-to-b from-[#F7F5DD]">
           <BestSellerProducts bestSellerProducts={bestSellerProducts} />
         </div>
       )}
-      {/* {newProducts && (
-        <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20 bg-gradient-to-t from-[#F7F5DD] rounded-b-2xl">
-          <newProducts newProducts={newProducts} />
+      {releasedProducts && (
+        <div className="py-10 lg:py-20">
+          <ReleasedProducts releasedProducts={releasedProducts} />
         </div>
-      )} */}
+      )}
       {customizableProducts && (
         <div className="px-4 lg:px-20 2xl:px-60 py-10 lg:py-20">
           <CustomizableProducts customizableProducts={customizableProducts} />

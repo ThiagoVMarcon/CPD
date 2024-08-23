@@ -7,7 +7,7 @@ import bg from "../../../public/assets/bgfull.png";
 
 export default function BannerCarousel() {
   return (
-    <div className="w-full h-screen relative">
+    <div className="w-full h-dvh relative">
       {/* Imagem de fundo */}
       <Image
         fill
