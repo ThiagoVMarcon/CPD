@@ -23,10 +23,13 @@ export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }) {
   register();
-
   return (
     <html lang="pt-BR">
       <body className={poppins.className}>
+        <meta
+          name="google-site-verification"
+          content="oO7McetzohTN_CeuGJ09m4rmhBVk6AITJBBMP_kHZ9U"
+        />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=AW-16647284459"
