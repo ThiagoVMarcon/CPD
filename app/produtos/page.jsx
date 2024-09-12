@@ -40,7 +40,7 @@ export default async function ProductsPage() {
   });
 
   const filteredCollectionDetails = collectionDetails.filter(
-    (item) => item.tipoproduto !== "destaque" && item.tipoproduto !== "favorito"
+    (item) => item.tipoproduto !== "destaque" && item.tipoproduto !== "favorito" && item.tipoproduto !== "personalizavel" && item.tipoproduto !== "lancamento"
   );
 
   return (
