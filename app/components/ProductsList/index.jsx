@@ -97,7 +97,9 @@ export default function ProductsContainer({ collectionDetails }) {
                 alt={product.files[0]?.fileDescription || product.nome}
                 className="w-full h-48 object-contain"
               />
-              <h3 className="text-lg font-bold mt-2">{product.nome}</h3>
+              <h3 className="text-lg font-bold mt-2 text-center">
+                {product.nome}
+              </h3>
             </Card>
           ))}
         </div>
