@@ -12,12 +12,13 @@ export async function generateMetadata() {
     title: "Contato | Inusi",
     description: "house party live",
     alternates: {
-      canonical: process.env.SITE_URL,
+      canonical: `${process.env.SITE_URL}/contato`,
     },
+    metadataBase: new URL(process.env.SITE_URL),
     openGraph: {
       title: "Inusi",
       description: "house party live",
-      url: process.env.SITE_URL,
+      url: `${process.env.SITE_URL}/contato`,
       siteName: "Inusi",
       images: logo.src,
       type: "website",
