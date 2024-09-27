@@ -84,7 +84,6 @@ export default async function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-
         <Script
           id="fb-pixel"
           strategy="afterInteractive"
