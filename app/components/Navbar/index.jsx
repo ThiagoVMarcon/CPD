@@ -26,7 +26,7 @@ export default function Navbar() {
       {isMobile ? (
         <div className="w-full">
           <Link aria-label="botao-voltar-para-a-pagina-inicial" href="/">
-            <div className="w-fit h-full px-4 py-4 absolute top-0 z-40">
+            <div className="w-fit h-fit px-4 py-4 absolute top-0 z-40">
               <Image width={50} height={50} src={logo} alt="Logotipo Inusi" />
             </div>
           </Link>

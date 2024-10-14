@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Modal, Button } from "flowbite-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlassPlus } from "@fortawesome/free-solid-svg-icons";
+import Image from "next/image";
 
 function ProductDetailsModal({ show, onClose, product }) {
   const [mainImage, setMainImage] = useState(product.files[0]);
@@ -111,12 +112,15 @@ function ProductDetailsModal({ show, onClose, product }) {
         <Modal.Body>
           <div className="flex flex-col gap-6">
             <div className="w-full">
-              <img
-                src={mainImage.fileUrl}
-                alt={mainImage.fileDescription || product.nome}
-                className="w-full h-48 object-contain mb-4 cursor-pointer"
-                onClick={handleImageClick}
-              />
+              <div className="w-full h-48 mb-4 relative ">
+                <Image
+                  fill
+                  src={mainImage.fileUrl}
+                  alt={mainImage.fileDescription || product.nome}
+                  className="object-contain cursor-pointer"
+                  onClick={handleImageClick}
+                />
+              </div>
               <div className="text-xs text-end pb-4 flex flex-row gap-2 items-center justify-end text-customColorDarkGray/80">
                 <span>Clique na imagem para ampliar</span>
                 <FontAwesomeIcon
@@ -127,13 +131,15 @@ function ProductDetailsModal({ show, onClose, product }) {
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {thumbnails.map((file, index) => (
-                  <img
-                    key={index}
-                    src={file.fileUrl}
-                    alt={file.fileDescription || file.fileName}
-                    className="w-full h-16 object-contain cursor-pointer"
-                    onClick={() => handleThumbnailClick(file)}
-                  />
+                  <div key={index} className="w-full h-16 relative">
+                    <Image
+                      fill
+                      src={file.fileUrl}
+                      alt={file.fileDescription || file.fileName}
+                      className="object-contain cursor-pointer"
+                      onClick={() => handleThumbnailClick(file)}
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -169,7 +175,9 @@ function ProductDetailsModal({ show, onClose, product }) {
         </Modal.Header>
         <Modal.Body>
           <div className="flex justify-center">
-            <img
+            <Image
+              width={300}
+              height={600}
               src={mainImage.fileUrl}
               alt={mainImage.fileDescription || product.nome}
               className="max-w-full max-h-[80vh] object-contain"
