@@ -19,8 +19,6 @@ const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-export const dynamic = "force-dynamic";
-
 export default async function RootLayout({ children }) {
   register();
   return (
@@ -30,31 +28,36 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="oO7McetzohTN_CeuGJ09m4rmhBVk6AITJBBMP_kHZ9U"
         />
+        <Script id="gtm" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-MSM9MR4H');
+          `}
+        </Script>
         <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-16647284459"
-        ></Script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-16647284459');
-            `,
-          }}
+          src="https://www.google.com/recaptcha/api.js"
+          strategy="afterInteractive"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              gtag('set', {
-              'phone_conversion_number': '+5554999006729',
-              'phone_conversion_ids': ['AW-16647284459']
-            });
-            gtag('config', 'AW-16647284459');
-            `,
-          }}
-        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'GTM-MSM9MR4H');
+          `}
+        </Script>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MSM9MR4H"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
         <Script
           id="fb-pixel"
           strategy="afterInteractive"

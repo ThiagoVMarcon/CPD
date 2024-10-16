@@ -8,7 +8,6 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Button } from "flowbite-react";
 import Link from "next/link";
 import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons";
 
@@ -26,10 +25,10 @@ export default function SidebarMobile() {
   };
 
   return (
-    <div className="relative h-full z-50">
+    <div className="w-full h-full relative z-50">
       <div className="fixed top-7 right-4">
         <FontAwesomeIcon
-          className="text-customColorWhite"
+          className="text-customColorRed"
           icon={faBars}
           size="2x"
           onClick={toggleSidebar}
@@ -45,7 +44,7 @@ export default function SidebarMobile() {
         <div className="p-2 text-end">
           <FontAwesomeIcon
             icon={faXmark}
-            size="1x"
+            size="2x"
             color="black"
             onClick={toggleSidebar}
           />

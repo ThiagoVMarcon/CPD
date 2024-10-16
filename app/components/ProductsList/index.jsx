@@ -6,6 +6,7 @@ import { Card, TextInput, Select } from "flowbite-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons";
 import ProductDetailsModal from "../ProductDetailsModal";
+import Image from "next/image";
 
 const productTypeMapping = {
   champanheira: "Champanheira",
@@ -52,7 +53,7 @@ export default function ProductsContainer({ collectionDetails }) {
   return (
     <div className="container mx-auto p-4">
       <div className="mb-4 flex flex-col w-full md:w-[49%] gap-4 border-2 border-customColorDarkGray/10 px-10 py-6 rounded-lg">
-        <h1 className="text-customColorDarkGray font-bold text-lg 2xl:text-xl">
+        <h1 className="text-customColorDarkGray font-bold text-xl 2xl:text-xl text-center md:text-start">
           Filtre os produtos pelo seu nome ou categoria!
         </h1>
         <div className="flex flex-col md:flex-row gap-4">
@@ -84,28 +85,35 @@ export default function ProductsContainer({ collectionDetails }) {
         </div>
       </div>
 
-      {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {currentProducts.map((product) => (
-            <Card
-              key={product.id}
-              className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
-              onClick={() => handleCardClick(product)}
-            >
-              <img
-                src={product.files[0]?.fileUrl}
-                alt={product.files[0]?.fileDescription || product.nome}
-                className="w-full h-48 object-contain"
-              />
-              <h3 className="text-lg font-bold mt-2">{product.nome}</h3>
-            </Card>
-          ))}
-        </div>
-      ) : (
-        <p className="text-center text-customColorDarkGray text-[30px] font-bold py-28">
-          Não foi encontrado nenhum produto com o termo pesquisado.
-        </p>
-      )}
+      <div id="container-products">
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {currentProducts.map((product) => (
+              <Card
+                key={product.id}
+                className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
+                onClick={() => handleCardClick(product)}
+              >
+                <div className="w-full h-48 relative">
+                  <Image
+                    fill
+                    src={product.files[0]?.fileUrl}
+                    alt={product.files[0]?.fileDescription || product.nome}
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="text-lg font-bold mt-2 text-center">
+                  {product.nome}
+                </h3>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-customColorDarkGray text-[30px] font-bold py-28">
+            Não foi encontrado nenhum produto com o termo pesquisado.
+          </p>
+        )}
+      </div>
 
       {filteredProducts.length > 0 && (
         <ReactPaginate

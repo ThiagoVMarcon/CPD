@@ -1,4 +1,0 @@
-User-agent: *
-allow: /
-
-Sitemap: https://inusi.com.br/sitemap.xml

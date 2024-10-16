@@ -12,12 +12,13 @@ export async function generateMetadata() {
     title: "Produtos | Inusi",
     description: "house party live",
     alternates: {
-      canonical: process.env.SITE_URL,
+      canonical: `${process.env.SITE_URL}/produtos`,
     },
+    metadataBase: new URL(process.env.SITE_URL),
     openGraph: {
       title: "Inusi",
       description: "house party live",
-      url: process.env.SITE_URL,
+      url: `${process.env.SITE_URL}/produtos`,
       siteName: "Inusi",
       images: logo.src,
       type: "website",
@@ -40,7 +41,11 @@ export default async function ProductsPage() {
   });
 
   const filteredCollectionDetails = collectionDetails.filter(
-    (item) => item.tipoproduto !== "destaque" && item.tipoproduto !== "favorito" && item.tipoproduto !== "personalizavel" && item.tipoproduto !== "lancamento"
+    (item) =>
+      item.tipoproduto !== "destaque" &&
+      item.tipoproduto !== "favorito" &&
+      item.tipoproduto !== "personalizavel" &&
+      item.tipoproduto !== "lancamento"
   );
 
   return (
