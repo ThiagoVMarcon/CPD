@@ -52,7 +52,7 @@ export default async function ProductsPage() {
         )}
         <div className="w-full flex items-center justify-center pt-10">
           <a
-            href="https://drive.google.com/uc?export=download&id=1k0FDWB5gPY3_MvpauuEt2wl0tfYI8Njl"
+            href={process.env.NEXT_PUBLIC_INUSI_CATALOG}
             className="bg-customColorRed text-customColorWhite w-fit font-semibold border-2 border-customColorRed rounded-lg px-10 py-2 hover:bg-customColorWhite hover:text-customColorDarkGray hover:border-customColorDarkGray transition duration-300 text-[18px] group"
           >
             <FontAwesomeIcon
