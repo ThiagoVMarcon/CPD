@@ -44,14 +44,14 @@ export default async function Home() {
     (item) => item.tipoproduto === "destaque"
   );
   const customizableProducts = collectionDetails.filter(
-    (item) => item.personalizavel === "Sim"
+    (item) => item.tipoproduto === "personalizavel"
   );
   const bestSellerProducts = collectionDetails.filter(
     (item) => item.tipoproduto === "favorito"
   );
 
   const releasedProducts = collectionDetails.filter(
-    (item) => item.lancamento === "Sim"
+    (item) => item.tipoproduto === "lancamento"
   );
 
   return (
