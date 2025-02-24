@@ -16,7 +16,7 @@ export async function generateMetadata() {
     },
     metadataBase: new URL(process.env.SITE_URL),
     openGraph: {
-      title: "Inusi",
+      title: "Início | Inusi",
       description: "house party live",
       url: process.env.SITE_URL,
       siteName: "Inusi",
