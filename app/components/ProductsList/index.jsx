@@ -5,8 +5,8 @@ import ReactPaginate from "react-paginate";
 import { Card, TextInput, Select } from "flowbite-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons";
-import ProductDetailsModal from "../ProductDetailsModal";
 import Image from "next/image";
+import Link from "next/link";
 
 const productTypeMapping = {
   champanheira: "Champanheira",
@@ -19,8 +19,6 @@ export default function ProductsContainer({ collectionDetails }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(0);
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const itemsPerPage = 12;
 
   const filteredProducts = collectionDetails.filter((product) => {
@@ -40,15 +38,7 @@ export default function ProductsContainer({ collectionDetails }) {
     setCurrentPage(selected);
   };
 
-  const handleCardClick = (product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedProduct(null);
-  };
+  
 
   return (
     <div className="container mx-auto p-4">
@@ -89,23 +79,26 @@ export default function ProductsContainer({ collectionDetails }) {
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {currentProducts.map((product) => (
-              <Card
+              <Link
                 key={product.id}
-                className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
-                onClick={() => handleCardClick(product)}
+                href={`/produtos/${String(product.key || product.id).replace(/_/g, "-")}`}
               >
-                <div className="w-full h-48 relative">
-                  <Image
-                    fill
-                    src={product.files[0]?.fileUrl}
-                    alt={product.files[0]?.fileDescription || product.nome}
-                    className="object-contain"
-                  />
-                </div>
-                <h3 className="text-lg font-bold mt-2 text-center">
-                  {product.nome}
-                </h3>
-              </Card>
+                <Card
+                  className="flex flex-col items-center cursor-pointer hover:border-customColorRed hover:scale-105 transition duration-300 hover:shadow-xl"
+                >
+                  <div className="w-full h-48 relative">
+                    <Image
+                      fill
+                      src={product.files[0]?.fileUrl}
+                      alt={product.files[0]?.fileDescription || product.nome}
+                      className="object-contain"
+                    />
+                  </div>
+                  <h3 className="text-lg font-bold mt-2 text-center">
+                    {product.nome}
+                  </h3>
+                </Card>
+              </Link>
             ))}
           </div>
         ) : (
@@ -129,14 +122,6 @@ export default function ProductsContainer({ collectionDetails }) {
           previousLabel={<FontAwesomeIcon icon={faAngleLeft} color="#333333" />}
           nextLabel={<FontAwesomeIcon icon={faAngleRight} color="#333333" />}
           className="flex justify-center w-full gap-[25px] text-customColorRed font-semibold mt-10"
-        />
-      )}
-
-      {selectedProduct && (
-        <ProductDetailsModal
-          show={isModalOpen}
-          onClose={closeModal}
-          product={selectedProduct}
         />
       )}
     </div>
