@@ -1,26 +1,28 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
-export default function ProductGallery({ files, productName }) {
+export default function ProductGallery({
+  files,
+  productName,
+  currentFileIndex,
+  setCurrentFileIndex,
+}) {
   const safeFiles = Array.isArray(files) ? files : [];
-  const [mainImage, setMainImage] = useState(safeFiles[0] || null);
+  const mainImage = safeFiles[currentFileIndex] || null;
 
   const handlePrev = () => {
-    if (!safeFiles.length || !mainImage) return;
-    const currentIndex = safeFiles.findIndex((f) => f.fileUrl === mainImage.fileUrl);
-    const prevIndex = (currentIndex - 1 + safeFiles.length) % safeFiles.length;
-    setMainImage(safeFiles[prevIndex]);
+    if (!safeFiles.length) return;
+    const prevIndex = (currentFileIndex - 1 + safeFiles.length) % safeFiles.length;
+    setCurrentFileIndex(prevIndex);
   };
 
   const handleNext = () => {
-    if (!safeFiles.length || !mainImage) return;
-    const currentIndex = safeFiles.findIndex((f) => f.fileUrl === mainImage.fileUrl);
-    const nextIndex = (currentIndex + 1) % safeFiles.length;
-    setMainImage(safeFiles[nextIndex]);
+    if (!safeFiles.length) return;
+    const nextIndex = (currentFileIndex + 1) % safeFiles.length;
+    setCurrentFileIndex(nextIndex);
   };
 
   if (!safeFiles.length) {
@@ -72,11 +74,11 @@ export default function ProductGallery({ files, productName }) {
               type="button"
               key={index}
               className={`w-full h-20 relative rounded bg-white border ${
-                mainImage?.fileUrl === file.fileUrl
+                index === currentFileIndex
                   ? "border-customColorRed"
                   : "border-transparent"
               }`}
-              onClick={() => setMainImage(file)}
+              onClick={() => setCurrentFileIndex(index)}
               aria-label={`Select image ${index + 1}`}
             >
               <Image
